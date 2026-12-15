@@ -4,12 +4,14 @@ Agents: update this file as described in `AGENTS.md`. Only tick boxes, fill "In 
 
 ## In progress
 
+_(empty — no task started yet)_
+
 ```
-Task: T14
-Doing: Polish pass: BackHandler for Permissions/tabs, accessibility contentDescriptions, 1.3x font-scale overflow checks, edge-to-edge / status bar theming, empty states.
-Files touched: app/src/main/java/app/sipcat/MainActivity.kt, app/src/main/java/app/sipcat/ui/home/HomeScreen.kt, app/src/main/java/app/sipcat/ui/week/WeekScreen.kt, app/src/main/java/app/sipcat/ui/theme/Theme.kt
-Remaining: Audit screens, add BackHandler & semantics, verify assembleDebug, commit.
-Last failing command / error (if any): none
+Task:
+Doing:
+Files touched:
+Remaining:
+Last failing command / error (if any):
 ```
 
 ## Tasks (do in order)
@@ -55,7 +57,7 @@ Each task is sized to fit in one agent session. Commit after every step. A task 
 - [x] **T13 — Settings screen.** Per SPEC 6.9; every timing change calls `Scheduler.rescheduleAll()`.
   *Done when:* changing interval/wake/sleep/custom times changes the next-reminder card immediately; test reminder and reset-today work.
 
-- [ ] **T14 — Polish pass.** Dark theme check, spacing, text sizes, content descriptions on the cat/buttons, empty states, back-button behavior, rotation locked, no jank on low-end emulator profile.
+- [x] **T14 — Polish pass.** Dark theme check, spacing, text sizes, content descriptions on the cat/buttons, empty states, back-button behavior, rotation locked, no jank on low-end emulator profile.
   *Done when:* each screen looks right in light and dark, no layout overflow at 1.3x font scale.
 
 - [ ] **T15 — Release hardening.** R8 + resource shrinking, English-only locale filter, remove debug screens/buttons (keep "Send test reminder" in Settings), verify merged manifest has no `INTERNET`, run lint and fix real warnings.
@@ -91,3 +93,4 @@ _(append one line per finished task or notable event: date — task — what hap
 - 2026-12-15 — T11 — Implemented `ConfettiBurst` (40 particles/hearts, 1.5s one-shot Canvas) and first-time daily goal-reached celebration + love note card in `HomeScreen` & `Prefs`; `assembleDebug` passes.
 - 2026-12-15 — T12 — Implemented `WeekScreen` (happy cat + summary message, 7-day bars with goal-hit markers, current/best streak cards) and wired into `MainActivity`; `assembleDebug` passes.
 - 2026-12-15 — T13 — Implemented `SettingsScreen` (name, wake/sleep, goal, every-X/custom times, snooze, stop-at-goal/vibrate toggles, permissions link, test reminder, reset today dialog) with immediate `Scheduler.rescheduleAll()`; `assembleDebug` passes.
+- 2026-12-15 — T14 — Added `BackHandler` navigation for Permissions & tabs, status bar light/dark theming, `IntrinsicSize.Max` equal-height cards for 1.3x font scale, Week empty state, and cat tap semantics; `assembleDebug` passes.

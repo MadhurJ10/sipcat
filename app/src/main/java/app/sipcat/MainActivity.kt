@@ -2,6 +2,7 @@ package app.sipcat
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -81,6 +82,10 @@ class MainActivity : ComponentActivity() {
                             )
                         }
                         AppRoute.PERMISSIONS -> {
+                            BackHandler(enabled = fromSettingsPermissions) {
+                                fromSettingsPermissions = false
+                                route = AppRoute.MAIN
+                            }
                             PermissionsScreen(
                                 doneButtonLabel = if (fromSettingsPermissions) "Back to Settings" else "Continue to Home",
                                 onDone = {
@@ -90,6 +95,9 @@ class MainActivity : ComponentActivity() {
                             )
                         }
                         AppRoute.MAIN -> {
+                            BackHandler(enabled = selectedTab != MainTab.HOME) {
+                                selectedTab = MainTab.HOME
+                            }
                             Scaffold(
                                 containerColor = MaterialTheme.colorScheme.background,
                                 bottomBar = {
