@@ -4,12 +4,14 @@ Agents: update this file as described in `AGENTS.md`. Only tick boxes, fill "In 
 
 ## In progress
 
+_(empty — no task started yet)_
+
 ```
-Task: T03
-Doing: Create Models.kt, Prefs.kt, Streaks.kt, and StreaksTest.kt per SPEC section 8.
-Files touched: app/src/main/java/app/sipcat/data/Models.kt, app/src/main/java/app/sipcat/data/Prefs.kt, app/src/main/java/app/sipcat/data/Streaks.kt, app/src/test/java/app/sipcat/StreaksTest.kt
-Remaining: Write data classes, Prefs, Streaks, unit tests, run testDebugUnitTest & assembleDebug, commit.
-Last failing command / error (if any): none
+Task:
+Doing:
+Files touched:
+Remaining:
+Last failing command / error (if any):
 ```
 
 ## Tasks (do in order)
@@ -22,7 +24,7 @@ Each task is sized to fit in one agent session. Commit after every step. A task 
 - [x] **T02 — Assets + theme.** Copy assets exactly as in SPEC section 5. Create `Color.kt`, `Type.kt` (Quicksand weights 400/500/600/700), `Theme.kt` (light + dark per SPEC section 4). Adaptive launcher icon (`mipmap-anydpi-v26`). A temporary debug screen shows all four cats and a sample text in each font weight.
   *Done when:* the four cats render correctly and text uses Quicksand in light and dark mode.
 
-- [ ] **T03 — Storage layer.** `Models.kt`, `Prefs.kt` per SPEC section 8 (settings, daily counts, goal-hit flags, pruning), `Streaks.kt` (current + best streak, last-7-days data).
+- [x] **T03 — Storage layer.** `Models.kt`, `Prefs.kt` per SPEC section 8 (settings, daily counts, goal-hit flags, pruning), `Streaks.kt` (current + best streak, last-7-days data).
   *Done when:* unit tests for streaks pass (gap, today met / not met).
 
 - [ ] **T04 — Reminder time logic.** `ReminderTimes.kt` pure function + helpers per SPEC 7.1.
@@ -80,3 +82,4 @@ _(append: date — problem — exact error — what was tried)_
 _(append one line per finished task or notable event: date — task — what happened)_
 - 2026-12-15 — T01 — Created Gradle 8.11.1 / AGP 8.7.3 / Kotlin 2.0.21 / Compose BOM 2024.12.01 scaffold (`app.sipcat`, `compileSdk 35`, `minSdk 26`), low-RAM `gradle.properties`, minimal `MainActivity`, and verified `assembleDebug` passes.
 - 2026-12-15 — T02 — Copied drawables/font/JSON assets/license, added adaptive launcher icons, implemented `Color.kt`, `Type.kt` (Quicksand 400-700), `Theme.kt`, and temporary cat/font preview in `MainActivity`; `assembleDebug` passes.
+- 2026-12-15 — T03 — Implemented `Models.kt`, `Prefs.kt` (`sipcat_prefs`, 120-day pruning), and pure `Streaks.kt` (`currentStreak`, `bestStreak`, `last7Days`); `StreaksTest` and `assembleDebug` pass.
