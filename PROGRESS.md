@@ -4,14 +4,12 @@ Agents: update this file as described in `AGENTS.md`. Only tick boxes, fill "In 
 
 ## In progress
 
-_(empty — no task started yet)_
-
 ```
-Task:
-Doing:
-Files touched:
-Remaining:
-Last failing command / error (if any):
+Task: T10
+Doing: Implement WaterGlass.kt, BottomBar.kt, HomeScreen.kt, and wire Home/Week/Settings tabs into MainActivity per SPEC 6.2.
+Files touched: app/src/main/java/app/sipcat/ui/home/WaterGlass.kt, app/src/main/java/app/sipcat/ui/components/BottomBar.kt, app/src/main/java/app/sipcat/ui/home/HomeScreen.kt, app/src/main/java/app/sipcat/MainActivity.kt
+Remaining: Create WaterGlass, BottomBar, HomeScreen, wire into MainActivity, verify assembleDebug, commit.
+Last failing command / error (if any): none
 ```
 
 ## Tasks (do in order)
