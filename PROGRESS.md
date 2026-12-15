@@ -4,14 +4,12 @@ Agents: update this file as described in `AGENTS.md`. Only tick boxes, fill "In 
 
 ## In progress
 
-_(empty — no task started yet)_
-
 ```
-Task:
-Doing:
-Files touched:
-Remaining:
-Last failing command / error (if any):
+Task: T15
+Doing: Run testDebugUnitTest, lintDebug, processReleaseManifest, and assembleRelease; verify APK size < 5 MB and no INTERNET permission.
+Files touched: PROGRESS.md (and any lint fixes if needed)
+Remaining: Run checks, fix any real lint warnings, record APK size in Log, commit.
+Last failing command / error (if any): none
 ```
 
 ## Tasks (do in order)
