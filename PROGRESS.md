@@ -4,14 +4,12 @@ Agents: update this file as described in `AGENTS.md`. Only tick boxes, fill "In 
 
 ## In progress
 
-_(empty — no task started yet)_
-
 ```
-Task:
-Doing:
-Files touched:
-Remaining:
-Last failing command / error (if any):
+Task: T02
+Doing: Copy assets per SPEC 5, create adaptive launcher icons, Color.kt, Type.kt, Theme.kt, and temporary debug screen showing all four cats and Quicksand weights.
+Files touched: LICENSES/quicksand_OFL.txt, app/src/main/res/drawable/*, app/src/main/res/font/quicksand_variable.ttf, app/src/main/assets/*, app/src/main/res/mipmap-anydpi-v26/*, app/src/main/AndroidManifest.xml, app/src/main/java/app/sipcat/ui/theme/*, app/src/main/java/app/sipcat/MainActivity.kt
+Remaining: Copy assets, write theme files, update MainActivity, verify assembleDebug, commit.
+Last failing command / error (if any): none
 ```
 
 ## Tasks (do in order)
