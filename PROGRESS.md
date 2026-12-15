@@ -1,0 +1,82 @@
+# PROGRESS.md — SipCat build tracker
+
+Agents: update this file as described in `AGENTS.md`. Only tick boxes, fill "In progress", and append to Decisions / Blockers / Log.
+
+## In progress
+
+_(empty — no task started yet)_
+
+```
+Task:
+Doing:
+Files touched:
+Remaining:
+Last failing command / error (if any):
+```
+
+## Tasks (do in order)
+
+Each task is sized to fit in one agent session. Commit after every step. A task is done only when its "Done when" is true AND `./gradlew assembleDebug` passes.
+
+- [ ] **T01 — Project scaffold.** `git init`, `.gitignore` (Android/Gradle/IDE), Gradle Kotlin DSL project with version catalog, app module `app.sipcat`, empty Compose `MainActivity` showing "Hello". Manifest with NO internet permission. Copy `SPEC.md`, `AGENTS.md`, `PROGRESS.md` into the repo root if not there.
+  *Done when:* debug APK builds and the app launches showing the text. First commit made.
+
+- [ ] **T02 — Assets + theme.** Copy assets exactly as in SPEC section 5. Create `Color.kt`, `Type.kt` (Quicksand weights 400/500/600/700), `Theme.kt` (light + dark per SPEC section 4). Adaptive launcher icon (`mipmap-anydpi-v26`). A temporary debug screen shows all four cats and a sample text in each font weight.
+  *Done when:* the four cats render correctly and text uses Quicksand in light and dark mode.
+
+- [ ] **T03 — Storage layer.** `Models.kt`, `Prefs.kt` per SPEC section 8 (settings, daily counts, goal-hit flags, pruning), `Streaks.kt` (current + best streak, last-7-days data).
+  *Done when:* unit tests for streaks pass (gap, today met / not met).
+
+- [ ] **T04 — Reminder time logic.** `ReminderTimes.kt` pure function + helpers per SPEC 7.1.
+  *Done when:* unit tests pass for every-X, custom times, after-sleep rollover, midnight-crossing window, DST day.
+
+- [ ] **T05 — Messages.** `MessageRepo.kt` per SPEC 6.6 (JSON load, no-repeat, `{name}`, love-note placeholder filter, every-7th counter helper). `Mood` function from SPEC 6.5 in its own pure file.
+  *Done when:* unit tests for messages and mood pass.
+
+- [ ] **T06 — Notifications.** `SipCatApp` creates the channel. `Notifier.kt` builds the notification (cat bitmap large icon, `ic_stat_drop`, actions "Drank it" and "Snooze" wired to PendingIntents for receivers that may still be stubs). Temporary debug button posts a test notification.
+  *Done when:* the notification appears on an emulator with the cat icon and both action buttons.
+
+- [ ] **T07 — Alarm engine.** `Scheduler`, `ReminderReceiver`, `DrankReceiver`, `SnoozeReceiver`, `BootReceiver`, manifest entries, per SPEC section 7.
+  *Done when:* with a 1–2 minute test interval on an emulator, reminders keep arriving with the app closed; "Drank it" updates the stored count without opening the app; snooze re-fires later without breaking the main chain; reboot reschedules.
+
+- [ ] **T08 — Onboarding.** Four steps per SPEC 6.1, saving settings and scheduling on finish. Skipped on later launches.
+  *Done when:* fresh install shows onboarding, relaunch goes straight to home (placeholder home is fine).
+
+- [ ] **T09 — Permissions & keep-alive screen.** Per SPEC 6.7 with live status checks in `onResume`.
+  *Done when:* all five cards work; status ticks update after returning from system settings.
+
+- [ ] **T10 — Home screen.** Cat with mood logic, `WaterGlass` canvas, drink button + undo, next-reminder and streak cards, tap-the-cat bubble, greeting, bottom navigation. Per SPEC 6.2.
+  *Done when:* tapping "I drank water" updates count, glass fill, cat mood, message, and streak; values match prefs after restart.
+
+- [ ] **T11 — Goal celebration.** Confetti and goal-reached flow per SPEC 6.3 and 6.4.
+  *Done when:* reaching the goal triggers confetti once, cheer cat, message, and a love note (or regular message if all notes are placeholders).
+
+- [ ] **T12 — Week screen.** Per SPEC 6.8.
+  *Done when:* bars and texts match stored data for the last 7 days (seed a few days in a debug build to check).
+
+- [ ] **T13 — Settings screen.** Per SPEC 6.9; every timing change calls `Scheduler.rescheduleAll()`.
+  *Done when:* changing interval/wake/sleep/custom times changes the next-reminder card immediately; test reminder and reset-today work.
+
+- [ ] **T14 — Polish pass.** Dark theme check, spacing, text sizes, content descriptions on the cat/buttons, empty states, back-button behavior, rotation locked, no jank on low-end emulator profile.
+  *Done when:* each screen looks right in light and dark, no layout overflow at 1.3x font scale.
+
+- [ ] **T15 — Release hardening.** R8 + resource shrinking, English-only locale filter, remove debug screens/buttons (keep "Send test reminder" in Settings), verify merged manifest has no `INTERNET`, run lint and fix real warnings.
+  *Done when:* `assembleRelease` succeeds, APK under ~5 MB (record the size in the log), all unit tests pass.
+
+- [ ] **T16 — (Optional) Widget.** Per SPEC section 11. Skip and note in Decisions if `RemoteViews` cannot render the vector cat.
+  *Done when:* widget shows count and the button increments it; or the skip is documented.
+
+- [ ] **T17 — Final QA + README.** Walk through the SPEC section 12 checklist, fix gaps, write `README.md` (what the app is, how to build, how to sideload the APK, where to edit messages and love notes).
+  *Done when:* every item in SPEC section 12 is ticked (write the result of each check in the log).
+
+## Decisions
+
+_(append: date — decision — reason)_
+
+## Blockers
+
+_(append: date — problem — exact error — what was tried)_
+
+## Log
+
+_(append one line per finished task or notable event: date — task — what happened)_

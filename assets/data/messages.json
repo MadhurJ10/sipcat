@@ -1,0 +1,61 @@
+{
+  "_readme": "Pools of messages. {name} is replaced with the user's name. Pick randomly, never repeat the same message twice in a row. Edit freely, the app just reads this file.",
+  "reminder": [
+    "Psst {name}, time for a little sip 💧",
+    "Your water bottle misses you 🥺",
+    "Hydration check, cutie! One glass please 🌸",
+    "A tiny sip now = a happier you later ✨",
+    "{name}, the cat says: water o'clock! 🐱",
+    "Pause, breathe, sip. You've got this 💗",
+    "Your future self says thank you for this glass 🌷",
+    "Glow-up fuel incoming: water 💦",
+    "Hey you! Yes you! Drink some water 😽",
+    "Your body is doing so much for you. Give it a drink 🫶"
+  ],
+  "morning": [
+    "Good morning {name} ☀️ First glass before anything else?",
+    "Rise and shine, sunshine 🌼 Start with a sip!",
+    "New day, new glass of water 💧 You've got this, {name}!",
+    "Morning, {name}! The cat is already up and waiting 🐱"
+  ],
+  "night": [
+    "Last sip of the day, then rest well, {name} 🌙",
+    "You did great today 💗 One more glass and you can relax",
+    "Sleepy cat says: tiny sip, then sweet dreams 😴"
+  ],
+  "drank": [
+    "Yay! That's my {name} 💧✨",
+    "Glug glug, so proud of you! 🥹",
+    "Another one down! You're amazing 🌸",
+    "Hydrated and gorgeous 💅",
+    "The cat is doing a happy dance 🐱💃",
+    "Look at you taking care of yourself 💗",
+    "Sip sip hooray! 🎉",
+    "Checked off! You're on a roll, {name} 🌷"
+  ],
+  "goal_reached": [
+    "GOAL REACHED! {name}, you're a hydration queen 👑💧",
+    "All glasses done for today! The cat is so proud 🎉🐱",
+    "You did it! Go treat yourself to something nice 🍫",
+    "Daily goal complete ✨ You take such good care of yourself"
+  ],
+  "behind": [
+    "Psst... I'm thirsty too 🥺",
+    "Just one glass? For me? 🐱💧",
+    "We're a little behind today, no pressure, just a sip 💗",
+    "The cat is looking at you with big eyes 🥺"
+  ],
+  "snooze": [
+    "Okay, I'll remind you again in a bit 😽",
+    "Snoozed! But I'll be back, cutie 🐾"
+  ],
+  "tap_cat": [
+    "Purr purr 💗",
+    "Meow! Did you drink water? 🐱",
+    "You're doing great, {name} 🌸",
+    "Boop! 🐽",
+    "I believe in you ✨",
+    "Hydrate and slay 💧",
+    "Head pats accepted 🐾"
+  ]
+}
