@@ -4,12 +4,14 @@ Agents: update this file as described in `AGENTS.md`. Only tick boxes, fill "In 
 
 ## In progress
 
+_(empty — no task started yet)_
+
 ```
-Task: T05
-Doing: Implement MessageRepo.kt, MoodLogic.kt, MessageRepoTest.kt, and MoodTest.kt per SPEC 6.5 & 6.6.
-Files touched: app/src/main/java/app/sipcat/messages/MessageRepo.kt, app/src/main/java/app/sipcat/data/MoodLogic.kt, app/src/test/java/app/sipcat/MessageRepoTest.kt, app/src/test/java/app/sipcat/MoodTest.kt
-Remaining: Implement MessageRepo, moodFor, unit tests, run testDebugUnitTest & assembleDebug, commit.
-Last failing command / error (if any): none
+Task:
+Doing:
+Files touched:
+Remaining:
+Last failing command / error (if any):
 ```
 
 ## Tasks (do in order)
@@ -28,7 +30,7 @@ Each task is sized to fit in one agent session. Commit after every step. A task 
 - [x] **T04 — Reminder time logic.** `ReminderTimes.kt` pure function + helpers per SPEC 7.1.
   *Done when:* unit tests pass for every-X, custom times, after-sleep rollover, midnight-crossing window, DST day.
 
-- [ ] **T05 — Messages.** `MessageRepo.kt` per SPEC 6.6 (JSON load, no-repeat, `{name}`, love-note placeholder filter, every-7th counter helper). `Mood` function from SPEC 6.5 in its own pure file.
+- [x] **T05 — Messages.** `MessageRepo.kt` per SPEC 6.6 (JSON load, no-repeat, `{name}`, love-note placeholder filter, every-7th counter helper). `Mood` function from SPEC 6.5 in its own pure file.
   *Done when:* unit tests for messages and mood pass.
 
 - [ ] **T06 — Notifications.** `SipCatApp` creates the channel. `Notifier.kt` builds the notification (cat bitmap large icon, `ic_stat_drop`, actions "Drank it" and "Snooze" wired to PendingIntents for receivers that may still be stubs). Temporary debug button posts a test notification.
@@ -82,3 +84,4 @@ _(append one line per finished task or notable event: date — task — what hap
 - 2026-12-15 — T02 — Copied drawables/font/JSON assets/license, added adaptive launcher icons, implemented `Color.kt`, `Type.kt` (Quicksand 400-700), `Theme.kt`, and temporary cat/font preview in `MainActivity`; `assembleDebug` passes.
 - 2026-12-15 — T03 — Implemented `Models.kt`, `Prefs.kt` (`sipcat_prefs`, 120-day pruning), and pure `Streaks.kt` (`currentStreak`, `bestStreak`, `last7Days`); `StreaksTest` and `assembleDebug` pass.
 - 2026-12-15 — T04 — Implemented `ReminderTimes.kt` (`nextReminder`, `nextDayFirstReminder`, `isFirstOfDay`, `isLastOfDay` with midnight-crossing & DST support); `ReminderTimesTest` and `assembleDebug` pass.
+- 2026-12-15 — T05 — Implemented `MoodLogic.kt` and `MessageRepo.kt` (`MessagePicker` with non-repeating picks, `{name}` replacement, `REPLACE ME` filtering, every-7th love note); `MoodTest`, `MessageRepoTest`, and `assembleDebug` pass.
