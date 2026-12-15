@@ -4,14 +4,12 @@ Agents: update this file as described in `AGENTS.md`. Only tick boxes, fill "In 
 
 ## In progress
 
-_(empty — no task started yet)_
-
 ```
-Task:
-Doing:
-Files touched:
-Remaining:
-Last failing command / error (if any):
+Task: T05
+Doing: Implement MessageRepo.kt, MoodLogic.kt, MessageRepoTest.kt, and MoodTest.kt per SPEC 6.5 & 6.6.
+Files touched: app/src/main/java/app/sipcat/messages/MessageRepo.kt, app/src/main/java/app/sipcat/data/MoodLogic.kt, app/src/test/java/app/sipcat/MessageRepoTest.kt, app/src/test/java/app/sipcat/MoodTest.kt
+Remaining: Implement MessageRepo, moodFor, unit tests, run testDebugUnitTest & assembleDebug, commit.
+Last failing command / error (if any): none
 ```
 
 ## Tasks (do in order)
