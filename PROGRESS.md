@@ -4,14 +4,12 @@ Agents: update this file as described in `AGENTS.md`. Only tick boxes, fill "In 
 
 ## In progress
 
-_(empty — no task started yet)_
-
 ```
-Task:
-Doing:
-Files touched:
-Remaining:
-Last failing command / error (if any):
+Task: T08
+Doing: Implement 4-step OnboardingScreen, CatImage component, TimePicker helper, and MainActivity routing between Onboarding, Permissions, and placeholder Home.
+Files touched: app/src/main/java/app/sipcat/ui/components/CatImage.kt, app/src/main/java/app/sipcat/ui/onboarding/OnboardingScreen.kt, app/src/main/java/app/sipcat/MainActivity.kt
+Remaining: Write CatImage, OnboardingScreen, wire MainActivity routing, verify assembleDebug, commit.
+Last failing command / error (if any): none
 ```
 
 ## Tasks (do in order)
