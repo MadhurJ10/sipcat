@@ -4,12 +4,14 @@ Agents: update this file as described in `AGENTS.md`. Only tick boxes, fill "In 
 
 ## In progress
 
+_(empty — no task started yet)_
+
 ```
-Task: T07
-Doing: Implement Scheduler, ReminderReceiver, DrankReceiver, SnoozeReceiver, BootReceiver, and manifest receivers per SPEC section 7.
-Files touched: app/src/main/java/app/sipcat/reminders/Scheduler.kt, app/src/main/java/app/sipcat/reminders/ReminderReceiver.kt, app/src/main/java/app/sipcat/reminders/DrankReceiver.kt, app/src/main/java/app/sipcat/reminders/SnoozeReceiver.kt, app/src/main/java/app/sipcat/reminders/BootReceiver.kt, app/src/main/AndroidManifest.xml
-Remaining: Implement Scheduler and all 4 receivers, register receivers in AndroidManifest, verify assembleDebug, commit.
-Last failing command / error (if any): none
+Task:
+Doing:
+Files touched:
+Remaining:
+Last failing command / error (if any):
 ```
 
 ## Tasks (do in order)
@@ -34,7 +36,7 @@ Each task is sized to fit in one agent session. Commit after every step. A task 
 - [x] **T06 — Notifications.** `SipCatApp` creates the channel. `Notifier.kt` builds the notification (cat bitmap large icon, `ic_stat_drop`, actions "Drank it" and "Snooze" wired to PendingIntents for receivers that may still be stubs). Temporary debug button posts a test notification.
   *Done when:* the notification appears on an emulator with the cat icon and both action buttons.
 
-- [ ] **T07 — Alarm engine.** `Scheduler`, `ReminderReceiver`, `DrankReceiver`, `SnoozeReceiver`, `BootReceiver`, manifest entries, per SPEC section 7.
+- [x] **T07 — Alarm engine.** `Scheduler`, `ReminderReceiver`, `DrankReceiver`, `SnoozeReceiver`, `BootReceiver`, manifest entries, per SPEC section 7.
   *Done when:* with a 1–2 minute test interval on an emulator, reminders keep arriving with the app closed; "Drank it" updates the stored count without opening the app; snooze re-fires later without breaking the main chain; reboot reschedules.
 
 - [ ] **T08 — Onboarding.** Four steps per SPEC 6.1, saving settings and scheduling on finish. Skipped on later launches.
@@ -84,3 +86,4 @@ _(append one line per finished task or notable event: date — task — what hap
 - 2026-12-15 — T04 — Implemented `ReminderTimes.kt` (`nextReminder`, `nextDayFirstReminder`, `isFirstOfDay`, `isLastOfDay` with midnight-crossing & DST support); `ReminderTimesTest` and `assembleDebug` pass.
 - 2026-12-15 — T05 — Implemented `MoodLogic.kt` and `MessageRepo.kt` (`MessagePicker` with non-repeating picks, `{name}` replacement, `REPLACE ME` filtering, every-7th love note); `MoodTest`, `MessageRepoTest`, and `assembleDebug` pass.
 - 2026-12-15 — T06 — Implemented `SipCatApp` (notification channel + 120-day pruning), `Notifier` (cat bitmap large icon, `ic_stat_drop`, Drank/Snooze actions), stub receivers, manifest permissions, and test notification button; `assembleDebug` passes.
+- 2026-12-15 — T07 — Implemented `Scheduler` (`setExactAndAllowWhileIdle` + fallback, main/snooze chains), `ReminderReceiver`, `DrankReceiver`, `SnoozeReceiver`, `BootReceiver`, and manifest entries; `assembleDebug` passes.
