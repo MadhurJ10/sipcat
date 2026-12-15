@@ -42,6 +42,7 @@ import app.sipcat.reminders.Notifier
 import app.sipcat.reminders.Scheduler
 import app.sipcat.ui.components.SipCatTimePickerDialog
 import app.sipcat.ui.components.formatMinutesOfDay
+import app.sipcat.widget.SipCatWidget
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -66,6 +67,7 @@ fun SettingsScreen(
     fun updateSettings(newSettings: Settings, reschedule: Boolean) {
         prefs.saveSettings(newSettings)
         onSettingsChanged(newSettings)
+        SipCatWidget.refreshAll(context)
         if (reschedule) {
             Scheduler.rescheduleAll(context)
         }
@@ -338,6 +340,7 @@ fun SettingsScreen(
                     onClick = {
                         prefs.setCount(count = 0, goal = settings.goal)
                         onResetTodayCount()
+                        SipCatWidget.refreshAll(context)
                         if (settings.stopAtGoal) {
                             Scheduler.rescheduleAll(context)
                         }

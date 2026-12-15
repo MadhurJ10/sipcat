@@ -50,6 +50,7 @@ import app.sipcat.data.Streaks
 import app.sipcat.messages.MessageRepo
 import app.sipcat.reminders.Scheduler
 import app.sipcat.ui.components.CatImage
+import app.sipcat.widget.SipCatWidget
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.time.Instant
@@ -195,6 +196,7 @@ fun HomeScreen(
                 haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                 val newCount = prefs.incrementToday(settings.goal)
                 onCountChanged(newCount)
+                SipCatWidget.refreshAll(context)
                 justDrankUntil = Instant.now().plusSeconds(2)
                 showUndo = true
                 undoToken++
@@ -256,6 +258,7 @@ fun HomeScreen(
                 onClick = {
                     val newCount = prefs.decrementToday(settings.goal)
                     onCountChanged(newCount)
+                    SipCatWidget.refreshAll(context)
                     showUndo = false
                     justDrankUntil = null
                     if (settings.stopAtGoal && newCount < settings.goal) {
