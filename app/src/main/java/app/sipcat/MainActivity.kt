@@ -30,6 +30,7 @@ import app.sipcat.ui.home.HomeScreen
 import app.sipcat.ui.onboarding.OnboardingScreen
 import app.sipcat.ui.permissions.PermissionsScreen
 import app.sipcat.ui.theme.SipCatTheme
+import app.sipcat.ui.week.WeekScreen
 
 private enum class AppRoute {
     ONBOARDING,
@@ -108,7 +109,12 @@ class MainActivity : ComponentActivity() {
                                                 onCountChanged = { count = it }
                                             )
                                         }
-                                        MainTab.WEEK -> PlaceholderTab("Week screen (T12)")
+                                        MainTab.WEEK -> {
+                                            WeekScreen(
+                                                settings = settings,
+                                                todayCount = count
+                                            )
+                                        }
                                         MainTab.SETTINGS -> PlaceholderTab("Settings screen (T13)")
                                     }
                                 }

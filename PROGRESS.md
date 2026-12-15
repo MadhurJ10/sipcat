@@ -4,12 +4,14 @@ Agents: update this file as described in `AGENTS.md`. Only tick boxes, fill "In 
 
 ## In progress
 
+_(empty — no task started yet)_
+
 ```
-Task: T12
-Doing: Implement WeekScreen.kt per SPEC 6.8 and wire it into MainActivity.
-Files touched: app/src/main/java/app/sipcat/ui/week/WeekScreen.kt, app/src/main/java/app/sipcat/MainActivity.kt
-Remaining: Create WeekScreen.kt, wire into MainActivity, verify assembleDebug, commit.
-Last failing command / error (if any): none
+Task:
+Doing:
+Files touched:
+Remaining:
+Last failing command / error (if any):
 ```
 
 ## Tasks (do in order)
@@ -49,7 +51,7 @@ Each task is sized to fit in one agent session. Commit after every step. A task 
 - [x] **T11 — Goal celebration.** Confetti and goal-reached flow per SPEC 6.3 and 6.4.
   *Done when:* reaching the goal triggers confetti once, cheer cat, message, and a love note (or regular message if all notes are placeholders).
 
-- [ ] **T12 — Week screen.** Per SPEC 6.8.
+- [x] **T12 — Week screen.** Per SPEC 6.8.
   *Done when:* bars and texts match stored data for the last 7 days (seed a few days in a debug build to check).
 
 - [ ] **T13 — Settings screen.** Per SPEC 6.9; every timing change calls `Scheduler.rescheduleAll()`.
@@ -89,3 +91,4 @@ _(append one line per finished task or notable event: date — task — what hap
 - 2026-12-15 — T09 — Implemented `PermissionsScreen` (Notifications, Exact alarms, Battery, Vivo keep-alive help, Test reminder) with `ON_RESUME` status refresh; `assembleDebug` passes.
 - 2026-12-15 — T10 — Implemented `WaterGlass` Canvas, `SipCatBottomBar`, `HomeScreen` (mood cat + tap bounce/bubble, drink + 5s undo, next-reminder/streak cards), and `MainActivity` tab scaffold; `assembleDebug` passes.
 - 2026-12-15 — T11 — Implemented `ConfettiBurst` (40 particles/hearts, 1.5s one-shot Canvas) and first-time daily goal-reached celebration + love note card in `HomeScreen` & `Prefs`; `assembleDebug` passes.
+- 2026-12-15 — T12 — Implemented `WeekScreen` (happy cat + summary message, 7-day bars with goal-hit markers, current/best streak cards) and wired into `MainActivity`; `assembleDebug` passes.
