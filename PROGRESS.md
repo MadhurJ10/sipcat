@@ -4,14 +4,12 @@ Agents: update this file as described in `AGENTS.md`. Only tick boxes, fill "In 
 
 ## In progress
 
-_(empty — no task started yet)_
-
 ```
-Task:
-Doing:
-Files touched:
-Remaining:
-Last failing command / error (if any):
+Task: T03
+Doing: Create Models.kt, Prefs.kt, Streaks.kt, and StreaksTest.kt per SPEC section 8.
+Files touched: app/src/main/java/app/sipcat/data/Models.kt, app/src/main/java/app/sipcat/data/Prefs.kt, app/src/main/java/app/sipcat/data/Streaks.kt, app/src/test/java/app/sipcat/StreaksTest.kt
+Remaining: Write data classes, Prefs, Streaks, unit tests, run testDebugUnitTest & assembleDebug, commit.
+Last failing command / error (if any): none
 ```
 
 ## Tasks (do in order)
