@@ -4,14 +4,12 @@ Agents: update this file as described in `AGENTS.md`. Only tick boxes, fill "In 
 
 ## In progress
 
-_(empty — no task started yet)_
-
 ```
-Task:
-Doing:
-Files touched:
-Remaining:
-Last failing command / error (if any):
+Task: T01
+Doing: Create .gitignore, Gradle Kotlin DSL scaffold with version catalog, gradle.properties, local.properties, and minimal MainActivity.
+Files touched: .gitignore, gradle.properties, local.properties, settings.gradle.kts, build.gradle.kts, gradle/libs.versions.toml, gradle/wrapper/*, app/build.gradle.kts, app/src/main/AndroidManifest.xml, app/src/main/java/app/sipcat/MainActivity.kt, app/src/main/res/values/strings.xml
+Remaining: Verify .\gradlew.bat assembleDebug passes and commit.
+Last failing command / error (if any): none
 ```
 
 ## Tasks (do in order)
