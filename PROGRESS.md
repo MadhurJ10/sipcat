@@ -4,14 +4,12 @@ Agents: update this file as described in `AGENTS.md`. Only tick boxes, fill "In 
 
 ## In progress
 
-_(empty — no task started yet)_
-
 ```
-Task:
-Doing:
-Files touched:
-Remaining:
-Last failing command / error (if any):
+Task: T11
+Doing: Implement Confetti.kt (40-particle ~1.5s one-shot Canvas) and goal-reached celebration + love note card in HomeScreen.kt per SPEC 6.3 & 6.4.
+Files touched: app/src/main/java/app/sipcat/ui/home/Confetti.kt, app/src/main/java/app/sipcat/ui/home/HomeScreen.kt
+Remaining: Create Confetti.kt, wire first-time goal-reached celebration in HomeScreen, verify assembleDebug, commit.
+Last failing command / error (if any): none
 ```
 
 ## Tasks (do in order)
