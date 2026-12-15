@@ -4,14 +4,12 @@ Agents: update this file as described in `AGENTS.md`. Only tick boxes, fill "In 
 
 ## In progress
 
-_(empty — no task started yet)_
-
 ```
-Task:
-Doing:
-Files touched:
-Remaining:
-Last failing command / error (if any):
+Task: T13
+Doing: Implement SettingsScreen.kt per SPEC 6.9 and wire it into MainActivity (including Permissions & battery help navigation).
+Files touched: app/src/main/java/app/sipcat/ui/settings/SettingsScreen.kt, app/src/main/java/app/sipcat/MainActivity.kt
+Remaining: Create SettingsScreen.kt, wire into MainActivity, verify assembleDebug, commit.
+Last failing command / error (if any): none
 ```
 
 ## Tasks (do in order)
