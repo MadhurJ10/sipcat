@@ -26,6 +26,7 @@ import app.sipcat.messages.MessageRepo
 import app.sipcat.reminders.Notifier
 import app.sipcat.reminders.Scheduler
 import app.sipcat.ui.onboarding.OnboardingScreen
+import app.sipcat.ui.permissions.PermissionsScreen
 import app.sipcat.ui.theme.SipCatTheme
 
 private enum class AppRoute {
@@ -63,22 +64,9 @@ class MainActivity : ComponentActivity() {
                             )
                         }
                         AppRoute.PERMISSIONS -> {
-                            // Full PermissionsScreen coming in T09
-                            Column(
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .padding(24.dp),
-                                verticalArrangement = Arrangement.Center,
-                                horizontalAlignment = Alignment.CenterHorizontally
-                            ) {
-                                Text("Permissions step (T09)", style = MaterialTheme.typography.headlineMedium)
-                                Button(
-                                    onClick = { route = AppRoute.MAIN },
-                                    modifier = Modifier.padding(top = 16.dp)
-                                ) {
-                                    Text("Continue to Home")
-                                }
-                            }
+                            PermissionsScreen(
+                                onDone = { route = AppRoute.MAIN }
+                            )
                         }
                         AppRoute.MAIN -> {
                             PlaceholderHome(prefs)

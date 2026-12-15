@@ -4,12 +4,14 @@ Agents: update this file as described in `AGENTS.md`. Only tick boxes, fill "In 
 
 ## In progress
 
+_(empty — no task started yet)_
+
 ```
-Task: T09
-Doing: Implement PermissionsScreen with 5 cards (Notifications, Exact alarms, Battery, Vivo help, Send test reminder) and ON_RESUME status refresh, wired into MainActivity.
-Files touched: app/src/main/java/app/sipcat/ui/permissions/PermissionsScreen.kt, app/src/main/java/app/sipcat/MainActivity.kt
-Remaining: Write PermissionsScreen, wire into MainActivity, verify assembleDebug, commit.
-Last failing command / error (if any): none
+Task:
+Doing:
+Files touched:
+Remaining:
+Last failing command / error (if any):
 ```
 
 ## Tasks (do in order)
@@ -40,7 +42,7 @@ Each task is sized to fit in one agent session. Commit after every step. A task 
 - [x] **T08 — Onboarding.** Four steps per SPEC 6.1, saving settings and scheduling on finish. Skipped on later launches.
   *Done when:* fresh install shows onboarding, relaunch goes straight to home (placeholder home is fine).
 
-- [ ] **T09 — Permissions & keep-alive screen.** Per SPEC 6.7 with live status checks in `onResume`.
+- [x] **T09 — Permissions & keep-alive screen.** Per SPEC 6.7 with live status checks in `onResume`.
   *Done when:* all five cards work; status ticks update after returning from system settings.
 
 - [ ] **T10 — Home screen.** Cat with mood logic, `WaterGlass` canvas, drink button + undo, next-reminder and streak cards, tap-the-cat bubble, greeting, bottom navigation. Per SPEC 6.2.
@@ -86,3 +88,4 @@ _(append one line per finished task or notable event: date — task — what hap
 - 2026-12-15 — T06 — Implemented `SipCatApp` (notification channel + 120-day pruning), `Notifier` (cat bitmap large icon, `ic_stat_drop`, Drank/Snooze actions), stub receivers, manifest permissions, and test notification button; `assembleDebug` passes.
 - 2026-12-15 — T07 — Implemented `Scheduler` (`setExactAndAllowWhileIdle` + fallback, main/snooze chains), `ReminderReceiver`, `DrankReceiver`, `SnoozeReceiver`, `BootReceiver`, and manifest entries; `assembleDebug` passes.
 - 2026-12-15 — T08 — Implemented 4-step `OnboardingScreen`, `CatImage`, `SipCatTimePickerDialog`, and `MainActivity` onboarding-to-home routing; `assembleDebug` passes.
+- 2026-12-15 — T09 — Implemented `PermissionsScreen` (Notifications, Exact alarms, Battery, Vivo keep-alive help, Test reminder) with `ON_RESUME` status refresh; `assembleDebug` passes.
