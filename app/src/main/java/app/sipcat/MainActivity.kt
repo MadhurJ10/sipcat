@@ -3,28 +3,30 @@ package app.sipcat
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.unit.dp
-import app.sipcat.data.Mood
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import app.sipcat.data.Prefs
-import app.sipcat.messages.MessageRepo
-import app.sipcat.reminders.Notifier
 import app.sipcat.reminders.Scheduler
+import app.sipcat.ui.components.MainTab
+import app.sipcat.ui.components.SipCatBottomBar
+import app.sipcat.ui.home.HomeScreen
 import app.sipcat.ui.onboarding.OnboardingScreen
 import app.sipcat.ui.permissions.PermissionsScreen
 import app.sipcat.ui.theme.SipCatTheme
@@ -45,19 +47,34 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    val initialSettings = remember { prefs.loadSettings() }
+                    var settings by remember { mutableStateOf(prefs.loadSettings()) }
+                    var count by remember { mutableIntStateOf(prefs.getCount()) }
                     var route by remember {
                         mutableStateOf(
-                            if (initialSettings.onboarded) AppRoute.MAIN else AppRoute.ONBOARDING
+                            if (settings.onboarded) AppRoute.MAIN else AppRoute.ONBOARDING
                         )
+                    }
+                    var selectedTab by remember { mutableStateOf(MainTab.HOME) }
+
+                    val lifecycleOwner = LocalLifecycleOwner.current
+                    DisposableEffect(lifecycleOwner) {
+                        val observer = LifecycleEventObserver { _, event ->
+                            if (event == Lifecycle.Event.ON_RESUME) {
+                                settings = prefs.loadSettings()
+                                count = prefs.getCount()
+                            }
+                        }
+                        lifecycleOwner.lifecycle.addObserver(observer)
+                        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
                     }
 
                     when (route) {
                         AppRoute.ONBOARDING -> {
                             OnboardingScreen(
-                                initialSettings = initialSettings,
+                                initialSettings = settings,
                                 onFinish = { finalSettings ->
                                     prefs.saveSettings(finalSettings)
+                                    settings = finalSettings
                                     Scheduler.scheduleNext(this@MainActivity)
                                     route = AppRoute.PERMISSIONS
                                 }
@@ -69,7 +86,33 @@ class MainActivity : ComponentActivity() {
                             )
                         }
                         AppRoute.MAIN -> {
-                            PlaceholderHome(prefs)
+                            Scaffold(
+                                containerColor = MaterialTheme.colorScheme.background,
+                                bottomBar = {
+                                    SipCatBottomBar(
+                                        selectedTab = selectedTab,
+                                        onSelect = { selectedTab = it }
+                                    )
+                                }
+                            ) { innerPadding ->
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .padding(innerPadding)
+                                ) {
+                                    when (selectedTab) {
+                                        MainTab.HOME -> {
+                                            HomeScreen(
+                                                settings = settings,
+                                                count = count,
+                                                onCountChanged = { count = it }
+                                            )
+                                        }
+                                        MainTab.WEEK -> PlaceholderTab("Week screen (T12)")
+                                        MainTab.SETTINGS -> PlaceholderTab("Settings screen (T13)")
+                                    }
+                                }
+                            }
                         }
                     }
                 }
@@ -79,25 +122,11 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-private fun PlaceholderHome(prefs: Prefs) {
-    val context = LocalContext.current
-    val settings = remember { prefs.loadSettings() }
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(24.dp),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
+private fun PlaceholderTab(label: String) {
+    Box(
+        modifier = Modifier.fillMaxSize(),
+        contentAlignment = Alignment.Center
     ) {
-        Text("Hi ${settings.name} 💗", style = MaterialTheme.typography.headlineMedium)
-        Button(
-            onClick = {
-                val msg = MessageRepo(context, prefs).pick("reminder", settings.name)
-                Notifier.showReminder(context, msg, Mood.HAPPY, settings)
-            },
-            modifier = Modifier.padding(top = 16.dp)
-        ) {
-            Text("Send test reminder")
-        }
+        Text(label, style = MaterialTheme.typography.titleLarge)
     }
 }

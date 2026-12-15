@@ -4,12 +4,14 @@ Agents: update this file as described in `AGENTS.md`. Only tick boxes, fill "In 
 
 ## In progress
 
+_(empty — no task started yet)_
+
 ```
-Task: T10
-Doing: Implement WaterGlass.kt, BottomBar.kt, HomeScreen.kt, and wire Home/Week/Settings tabs into MainActivity per SPEC 6.2.
-Files touched: app/src/main/java/app/sipcat/ui/home/WaterGlass.kt, app/src/main/java/app/sipcat/ui/components/BottomBar.kt, app/src/main/java/app/sipcat/ui/home/HomeScreen.kt, app/src/main/java/app/sipcat/MainActivity.kt
-Remaining: Create WaterGlass, BottomBar, HomeScreen, wire into MainActivity, verify assembleDebug, commit.
-Last failing command / error (if any): none
+Task:
+Doing:
+Files touched:
+Remaining:
+Last failing command / error (if any):
 ```
 
 ## Tasks (do in order)
@@ -43,7 +45,7 @@ Each task is sized to fit in one agent session. Commit after every step. A task 
 - [x] **T09 — Permissions & keep-alive screen.** Per SPEC 6.7 with live status checks in `onResume`.
   *Done when:* all five cards work; status ticks update after returning from system settings.
 
-- [ ] **T10 — Home screen.** Cat with mood logic, `WaterGlass` canvas, drink button + undo, next-reminder and streak cards, tap-the-cat bubble, greeting, bottom navigation. Per SPEC 6.2.
+- [x] **T10 — Home screen.** Cat with mood logic, `WaterGlass` canvas, drink button + undo, next-reminder and streak cards, tap-the-cat bubble, greeting, bottom navigation. Per SPEC 6.2.
   *Done when:* tapping "I drank water" updates count, glass fill, cat mood, message, and streak; values match prefs after restart.
 
 - [ ] **T11 — Goal celebration.** Confetti and goal-reached flow per SPEC 6.3 and 6.4.
@@ -87,3 +89,4 @@ _(append one line per finished task or notable event: date — task — what hap
 - 2026-12-15 — T07 — Implemented `Scheduler` (`setExactAndAllowWhileIdle` + fallback, main/snooze chains), `ReminderReceiver`, `DrankReceiver`, `SnoozeReceiver`, `BootReceiver`, and manifest entries; `assembleDebug` passes.
 - 2026-12-15 — T08 — Implemented 4-step `OnboardingScreen`, `CatImage`, `SipCatTimePickerDialog`, and `MainActivity` onboarding-to-home routing; `assembleDebug` passes.
 - 2026-12-15 — T09 — Implemented `PermissionsScreen` (Notifications, Exact alarms, Battery, Vivo keep-alive help, Test reminder) with `ON_RESUME` status refresh; `assembleDebug` passes.
+- 2026-12-15 — T10 — Implemented `WaterGlass` Canvas, `SipCatBottomBar`, `HomeScreen` (mood cat + tap bounce/bubble, drink + 5s undo, next-reminder/streak cards), and `MainActivity` tab scaffold; `assembleDebug` passes.
