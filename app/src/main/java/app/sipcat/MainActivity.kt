@@ -9,15 +9,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -29,6 +26,7 @@ import app.sipcat.ui.components.SipCatBottomBar
 import app.sipcat.ui.home.HomeScreen
 import app.sipcat.ui.onboarding.OnboardingScreen
 import app.sipcat.ui.permissions.PermissionsScreen
+import app.sipcat.ui.settings.SettingsScreen
 import app.sipcat.ui.theme.SipCatTheme
 import app.sipcat.ui.week.WeekScreen
 
@@ -56,6 +54,7 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                     var selectedTab by remember { mutableStateOf(MainTab.HOME) }
+                    var fromSettingsPermissions by remember { mutableStateOf(false) }
 
                     val lifecycleOwner = LocalLifecycleOwner.current
                     DisposableEffect(lifecycleOwner) {
@@ -83,7 +82,11 @@ class MainActivity : ComponentActivity() {
                         }
                         AppRoute.PERMISSIONS -> {
                             PermissionsScreen(
-                                onDone = { route = AppRoute.MAIN }
+                                doneButtonLabel = if (fromSettingsPermissions) "Back to Settings" else "Continue to Home",
+                                onDone = {
+                                    fromSettingsPermissions = false
+                                    route = AppRoute.MAIN
+                                }
                             )
                         }
                         AppRoute.MAIN -> {
@@ -115,7 +118,17 @@ class MainActivity : ComponentActivity() {
                                                 todayCount = count
                                             )
                                         }
-                                        MainTab.SETTINGS -> PlaceholderTab("Settings screen (T13)")
+                                        MainTab.SETTINGS -> {
+                                            SettingsScreen(
+                                                settings = settings,
+                                                onSettingsChanged = { settings = it },
+                                                onResetTodayCount = { count = 0 },
+                                                onOpenPermissions = {
+                                                    fromSettingsPermissions = true
+                                                    route = AppRoute.PERMISSIONS
+                                                }
+                                            )
+                                        }
                                     }
                                 }
                             }
@@ -124,15 +137,5 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun PlaceholderTab(label: String) {
-    Box(
-        modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(label, style = MaterialTheme.typography.titleLarge)
     }
 }

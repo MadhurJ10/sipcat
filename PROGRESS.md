@@ -4,12 +4,14 @@ Agents: update this file as described in `AGENTS.md`. Only tick boxes, fill "In 
 
 ## In progress
 
+_(empty — no task started yet)_
+
 ```
-Task: T13
-Doing: Implement SettingsScreen.kt per SPEC 6.9 and wire it into MainActivity (including Permissions & battery help navigation).
-Files touched: app/src/main/java/app/sipcat/ui/settings/SettingsScreen.kt, app/src/main/java/app/sipcat/MainActivity.kt
-Remaining: Create SettingsScreen.kt, wire into MainActivity, verify assembleDebug, commit.
-Last failing command / error (if any): none
+Task:
+Doing:
+Files touched:
+Remaining:
+Last failing command / error (if any):
 ```
 
 ## Tasks (do in order)
@@ -52,7 +54,7 @@ Each task is sized to fit in one agent session. Commit after every step. A task 
 - [x] **T12 — Week screen.** Per SPEC 6.8.
   *Done when:* bars and texts match stored data for the last 7 days (seed a few days in a debug build to check).
 
-- [ ] **T13 — Settings screen.** Per SPEC 6.9; every timing change calls `Scheduler.rescheduleAll()`.
+- [x] **T13 — Settings screen.** Per SPEC 6.9; every timing change calls `Scheduler.rescheduleAll()`.
   *Done when:* changing interval/wake/sleep/custom times changes the next-reminder card immediately; test reminder and reset-today work.
 
 - [ ] **T14 — Polish pass.** Dark theme check, spacing, text sizes, content descriptions on the cat/buttons, empty states, back-button behavior, rotation locked, no jank on low-end emulator profile.
@@ -90,3 +92,4 @@ _(append one line per finished task or notable event: date — task — what hap
 - 2026-12-15 — T10 — Implemented `WaterGlass` Canvas, `SipCatBottomBar`, `HomeScreen` (mood cat + tap bounce/bubble, drink + 5s undo, next-reminder/streak cards), and `MainActivity` tab scaffold; `assembleDebug` passes.
 - 2026-12-15 — T11 — Implemented `ConfettiBurst` (40 particles/hearts, 1.5s one-shot Canvas) and first-time daily goal-reached celebration + love note card in `HomeScreen` & `Prefs`; `assembleDebug` passes.
 - 2026-12-15 — T12 — Implemented `WeekScreen` (happy cat + summary message, 7-day bars with goal-hit markers, current/best streak cards) and wired into `MainActivity`; `assembleDebug` passes.
+- 2026-12-15 — T13 — Implemented `SettingsScreen` (name, wake/sleep, goal, every-X/custom times, snooze, stop-at-goal/vibrate toggles, permissions link, test reminder, reset today dialog) with immediate `Scheduler.rescheduleAll()`; `assembleDebug` passes.
