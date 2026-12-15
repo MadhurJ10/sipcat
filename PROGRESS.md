@@ -4,14 +4,12 @@ Agents: update this file as described in `AGENTS.md`. Only tick boxes, fill "In 
 
 ## In progress
 
-_(empty — no task started yet)_
-
 ```
-Task:
-Doing:
-Files touched:
-Remaining:
-Last failing command / error (if any):
+Task: T07
+Doing: Implement Scheduler, ReminderReceiver, DrankReceiver, SnoozeReceiver, BootReceiver, and manifest receivers per SPEC section 7.
+Files touched: app/src/main/java/app/sipcat/reminders/Scheduler.kt, app/src/main/java/app/sipcat/reminders/ReminderReceiver.kt, app/src/main/java/app/sipcat/reminders/DrankReceiver.kt, app/src/main/java/app/sipcat/reminders/SnoozeReceiver.kt, app/src/main/java/app/sipcat/reminders/BootReceiver.kt, app/src/main/AndroidManifest.xml
+Remaining: Implement Scheduler and all 4 receivers, register receivers in AndroidManifest, verify assembleDebug, commit.
+Last failing command / error (if any): none
 ```
 
 ## Tasks (do in order)
