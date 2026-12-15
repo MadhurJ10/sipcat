@@ -4,14 +4,12 @@ Agents: update this file as described in `AGENTS.md`. Only tick boxes, fill "In 
 
 ## In progress
 
-_(empty — no task started yet)_
-
 ```
-Task:
-Doing:
-Files touched:
-Remaining:
-Last failing command / error (if any):
+Task: T16
+Doing: Implement 2x2 AppWidgetProvider + RemoteViews widget (cat mood bitmap, count/goal text, "I drank" button firing DrankReceiver) and refresh on count changes.
+Files touched: app/src/main/java/app/sipcat/widget/SipCatWidget.kt, app/src/main/res/layout/widget_sipcat.xml, app/src/main/res/xml/sipcat_widget_info.xml, app/src/main/res/drawable/widget_bg.xml, app/src/main/AndroidManifest.xml, app/src/main/java/app/sipcat/reminders/DrankReceiver.kt, app/src/main/java/app/sipcat/ui/home/HomeScreen.kt, app/src/main/java/app/sipcat/ui/settings/SettingsScreen.kt
+Remaining: Create widget files, wire widget updates, verify assembleDebug, commit.
+Last failing command / error (if any): none
 ```
 
 ## Tasks (do in order)
