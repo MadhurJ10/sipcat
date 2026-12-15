@@ -6,10 +6,10 @@ Agents: update this file as described in `AGENTS.md`. Only tick boxes, fill "In 
 
 ```
 Task: T16
-Doing: Implement 2x2 AppWidgetProvider + RemoteViews widget (cat mood bitmap, count/goal text, "I drank" button firing DrankReceiver) and refresh on count changes.
-Files touched: app/src/main/java/app/sipcat/widget/SipCatWidget.kt, app/src/main/res/layout/widget_sipcat.xml, app/src/main/res/xml/sipcat_widget_info.xml, app/src/main/res/drawable/widget_bg.xml, app/src/main/AndroidManifest.xml, app/src/main/java/app/sipcat/reminders/DrankReceiver.kt, app/src/main/java/app/sipcat/ui/home/HomeScreen.kt, app/src/main/java/app/sipcat/ui/settings/SettingsScreen.kt
-Remaining: Create widget files, wire widget updates, verify assembleDebug, commit.
-Last failing command / error (if any): none
+Doing: Implemented the 2x2 AppWidgetProvider + RemoteViews widget with a rendered cat bitmap, count/goal text, and a drink button wired to DrankReceiver; count and settings changes refresh the widget.
+Files touched: app/src/main/java/app/sipcat/widget/SipCatWidget.kt, app/src/main/res/layout/widget_sipcat.xml, app/src/main/res/xml/sipcat_widget_info.xml, app/src/main/res/drawable/widget_bg.xml, app/src/main/res/drawable/widget_button.xml, app/src/main/AndroidManifest.xml, app/src/main/java/app/sipcat/reminders/DrankReceiver.kt, app/src/main/java/app/sipcat/ui/home/HomeScreen.kt, app/src/main/java/app/sipcat/ui/settings/SettingsScreen.kt
+Remaining: Install on a real Android phone and verify the widget renders its cat/count and its button increments the count.
+Last failing command / error (if any): adb devices -l found no attached devices; on-device verification could not be run.
 ```
 
 ## Tasks (do in order)
@@ -93,3 +93,4 @@ _(append one line per finished task or notable event: date — task — what hap
 - 2026-12-15 — T13 — Implemented `SettingsScreen` (name, wake/sleep, goal, every-X/custom times, snooze, stop-at-goal/vibrate toggles, permissions link, test reminder, reset today dialog) with immediate `Scheduler.rescheduleAll()`; `assembleDebug` passes.
 - 2026-12-15 — T14 — Added `BackHandler` navigation for Permissions & tabs, status bar light/dark theming, `IntrinsicSize.Max` equal-height cards for 1.3x font scale, Week empty state, and cat tap semantics; `assembleDebug` passes.
 - 2026-12-15 — T15 — Verified `testDebugUnitTest`, `lintDebug`, `processReleaseManifest` (no `INTERNET` permission), and `assembleRelease` (R8 + resource shrinking + English-only); release APK size is 1.12 MB (1,178,315 bytes).
+- 2026-12-15 — T16 — Added and pushed the classic 2x2 RemoteViews widget; `assembleDebug` and `lintDebug` pass, with cat vectors rendered to bitmaps for host compatibility. Runtime interaction verification remains pending because no Android device is attached.
