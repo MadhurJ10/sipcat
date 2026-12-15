@@ -4,14 +4,12 @@ Agents: update this file as described in `AGENTS.md`. Only tick boxes, fill "In 
 
 ## In progress
 
-_(empty — no task started yet)_
-
 ```
-Task:
-Doing:
-Files touched:
-Remaining:
-Last failing command / error (if any):
+Task: T14
+Doing: Polish pass: BackHandler for Permissions/tabs, accessibility contentDescriptions, 1.3x font-scale overflow checks, edge-to-edge / status bar theming, empty states.
+Files touched: app/src/main/java/app/sipcat/MainActivity.kt, app/src/main/java/app/sipcat/ui/home/HomeScreen.kt, app/src/main/java/app/sipcat/ui/week/WeekScreen.kt, app/src/main/java/app/sipcat/ui/theme/Theme.kt
+Remaining: Audit screens, add BackHandler & semantics, verify assembleDebug, commit.
+Last failing command / error (if any): none
 ```
 
 ## Tasks (do in order)
