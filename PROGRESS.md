@@ -4,14 +4,12 @@ Agents: update this file as described in `AGENTS.md`. Only tick boxes, fill "In 
 
 ## In progress
 
-_(empty — no task started yet)_
-
 ```
-Task:
-Doing:
-Files touched:
-Remaining:
-Last failing command / error (if any):
+Task: T06
+Doing: Implement SipCatApp, Notifier, stub DrankReceiver/SnoozeReceiver, manifest permissions & receivers, and debug test notification button.
+Files touched: app/src/main/java/app/sipcat/SipCatApp.kt, app/src/main/java/app/sipcat/reminders/Notifier.kt, app/src/main/java/app/sipcat/reminders/DrankReceiver.kt, app/src/main/java/app/sipcat/reminders/SnoozeReceiver.kt, app/src/main/AndroidManifest.xml, app/src/main/java/app/sipcat/MainActivity.kt
+Remaining: Create files, update manifest and MainActivity, verify assembleDebug, commit.
+Last failing command / error (if any): none
 ```
 
 ## Tasks (do in order)
