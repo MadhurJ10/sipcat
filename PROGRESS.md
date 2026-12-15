@@ -4,12 +4,14 @@ Agents: update this file as described in `AGENTS.md`. Only tick boxes, fill "In 
 
 ## In progress
 
+_(empty — no task started yet)_
+
 ```
-Task: T15
-Doing: Run testDebugUnitTest, lintDebug, processReleaseManifest, and assembleRelease; verify APK size < 5 MB and no INTERNET permission.
-Files touched: PROGRESS.md (and any lint fixes if needed)
-Remaining: Run checks, fix any real lint warnings, record APK size in Log, commit.
-Last failing command / error (if any): none
+Task:
+Doing:
+Files touched:
+Remaining:
+Last failing command / error (if any):
 ```
 
 ## Tasks (do in order)
@@ -58,7 +60,7 @@ Each task is sized to fit in one agent session. Commit after every step. A task 
 - [x] **T14 — Polish pass.** Dark theme check, spacing, text sizes, content descriptions on the cat/buttons, empty states, back-button behavior, rotation locked, no jank on low-end emulator profile.
   *Done when:* each screen looks right in light and dark, no layout overflow at 1.3x font scale.
 
-- [ ] **T15 — Release hardening.** R8 + resource shrinking, English-only locale filter, remove debug screens/buttons (keep "Send test reminder" in Settings), verify merged manifest has no `INTERNET`, run lint and fix real warnings.
+- [x] **T15 — Release hardening.** R8 + resource shrinking, English-only locale filter, remove debug screens/buttons (keep "Send test reminder" in Settings), verify merged manifest has no `INTERNET`, run lint and fix real warnings.
   *Done when:* `assembleRelease` succeeds, APK under ~5 MB (record the size in the log), all unit tests pass.
 
 - [ ] **T16 — (Optional) Widget.** Per SPEC section 11. Skip and note in Decisions if `RemoteViews` cannot render the vector cat.
@@ -92,3 +94,4 @@ _(append one line per finished task or notable event: date — task — what hap
 - 2026-12-15 — T12 — Implemented `WeekScreen` (happy cat + summary message, 7-day bars with goal-hit markers, current/best streak cards) and wired into `MainActivity`; `assembleDebug` passes.
 - 2026-12-15 — T13 — Implemented `SettingsScreen` (name, wake/sleep, goal, every-X/custom times, snooze, stop-at-goal/vibrate toggles, permissions link, test reminder, reset today dialog) with immediate `Scheduler.rescheduleAll()`; `assembleDebug` passes.
 - 2026-12-15 — T14 — Added `BackHandler` navigation for Permissions & tabs, status bar light/dark theming, `IntrinsicSize.Max` equal-height cards for 1.3x font scale, Week empty state, and cat tap semantics; `assembleDebug` passes.
+- 2026-12-15 — T15 — Verified `testDebugUnitTest`, `lintDebug`, `processReleaseManifest` (no `INTERNET` permission), and `assembleRelease` (R8 + resource shrinking + English-only); release APK size is 1.12 MB (1,178,315 bytes).
