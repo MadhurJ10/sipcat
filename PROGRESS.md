@@ -4,14 +4,12 @@ Agents: update this file as described in `AGENTS.md`. Only tick boxes, fill "In 
 
 ## In progress
 
-_(empty — no task started yet)_
-
 ```
-Task:
-Doing:
-Files touched:
-Remaining:
-Last failing command / error (if any):
+Task: T09
+Doing: Implement PermissionsScreen with 5 cards (Notifications, Exact alarms, Battery, Vivo help, Send test reminder) and ON_RESUME status refresh, wired into MainActivity.
+Files touched: app/src/main/java/app/sipcat/ui/permissions/PermissionsScreen.kt, app/src/main/java/app/sipcat/MainActivity.kt
+Remaining: Write PermissionsScreen, wire into MainActivity, verify assembleDebug, commit.
+Last failing command / error (if any): none
 ```
 
 ## Tasks (do in order)
