@@ -4,14 +4,12 @@ Agents: update this file as described in `AGENTS.md`. Only tick boxes, fill "In 
 
 ## In progress
 
-_(empty — no task started yet)_
-
 ```
-Task:
-Doing:
-Files touched:
-Remaining:
-Last failing command / error (if any):
+Task: T04
+Doing: Implement ReminderTimes.kt (pure time logic) and ReminderTimesTest.kt per SPEC 7.1.
+Files touched: app/src/main/java/app/sipcat/reminders/ReminderTimes.kt, app/src/test/java/app/sipcat/ReminderTimesTest.kt
+Remaining: Implement nextReminder, isFirstOfDay, isLastOfDay, activeWindowMinutes, write unit tests, run tests & assembleDebug, commit.
+Last failing command / error (if any): none
 ```
 
 ## Tasks (do in order)
