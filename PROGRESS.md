@@ -4,14 +4,12 @@ Agents: update this file as described in `AGENTS.md`. Only tick boxes, fill "In 
 
 ## In progress
 
-_(empty — no task started yet)_
-
 ```
-Task:
-Doing:
-Files touched:
-Remaining:
-Last failing command / error (if any):
+Task: T12
+Doing: Implement WeekScreen.kt per SPEC 6.8 and wire it into MainActivity.
+Files touched: app/src/main/java/app/sipcat/ui/week/WeekScreen.kt, app/src/main/java/app/sipcat/MainActivity.kt
+Remaining: Create WeekScreen.kt, wire into MainActivity, verify assembleDebug, commit.
+Last failing command / error (if any): none
 ```
 
 ## Tasks (do in order)
