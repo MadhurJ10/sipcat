@@ -55,3 +55,8 @@ If a command fails because of environment (missing SDK, JDK version, etc.), reco
 - Never commit a broken build.
 - Never put real personal notes or secrets in the repo (the love notes file keeps `REPLACE ME` placeholders until the owner edits it).
 - Never change a requirement silently: if SPEC.md is impossible or wrong, record the deviation in Decisions.
+
+## Environment (Windows)
+- Windows + PowerShell. Use .\gradlew.bat, not ./gradlew.
+- ANDROID_HOME=C:\Android, JAVA_HOME is Temurin 17. Never run Gradle on Java 22 or 25.
+- Low RAM and storage machine: keep the memory settings in gradle.properties (Xmx1536m, daemon off). No emulator; test on a real phone with adb.
