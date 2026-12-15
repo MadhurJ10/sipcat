@@ -4,12 +4,14 @@ Agents: update this file as described in `AGENTS.md`. Only tick boxes, fill "In 
 
 ## In progress
 
+_(empty — no task started yet)_
+
 ```
-Task: T04
-Doing: Implement ReminderTimes.kt (pure time logic) and ReminderTimesTest.kt per SPEC 7.1.
-Files touched: app/src/main/java/app/sipcat/reminders/ReminderTimes.kt, app/src/test/java/app/sipcat/ReminderTimesTest.kt
-Remaining: Implement nextReminder, isFirstOfDay, isLastOfDay, activeWindowMinutes, write unit tests, run tests & assembleDebug, commit.
-Last failing command / error (if any): none
+Task:
+Doing:
+Files touched:
+Remaining:
+Last failing command / error (if any):
 ```
 
 ## Tasks (do in order)
@@ -25,7 +27,7 @@ Each task is sized to fit in one agent session. Commit after every step. A task 
 - [x] **T03 — Storage layer.** `Models.kt`, `Prefs.kt` per SPEC section 8 (settings, daily counts, goal-hit flags, pruning), `Streaks.kt` (current + best streak, last-7-days data).
   *Done when:* unit tests for streaks pass (gap, today met / not met).
 
-- [ ] **T04 — Reminder time logic.** `ReminderTimes.kt` pure function + helpers per SPEC 7.1.
+- [x] **T04 — Reminder time logic.** `ReminderTimes.kt` pure function + helpers per SPEC 7.1.
   *Done when:* unit tests pass for every-X, custom times, after-sleep rollover, midnight-crossing window, DST day.
 
 - [ ] **T05 — Messages.** `MessageRepo.kt` per SPEC 6.6 (JSON load, no-repeat, `{name}`, love-note placeholder filter, every-7th counter helper). `Mood` function from SPEC 6.5 in its own pure file.
@@ -81,3 +83,4 @@ _(append one line per finished task or notable event: date — task — what hap
 - 2026-12-15 — T01 — Created Gradle 8.11.1 / AGP 8.7.3 / Kotlin 2.0.21 / Compose BOM 2024.12.01 scaffold (`app.sipcat`, `compileSdk 35`, `minSdk 26`), low-RAM `gradle.properties`, minimal `MainActivity`, and verified `assembleDebug` passes.
 - 2026-12-15 — T02 — Copied drawables/font/JSON assets/license, added adaptive launcher icons, implemented `Color.kt`, `Type.kt` (Quicksand 400-700), `Theme.kt`, and temporary cat/font preview in `MainActivity`; `assembleDebug` passes.
 - 2026-12-15 — T03 — Implemented `Models.kt`, `Prefs.kt` (`sipcat_prefs`, 120-day pruning), and pure `Streaks.kt` (`currentStreak`, `bestStreak`, `last7Days`); `StreaksTest` and `assembleDebug` pass.
+- 2026-12-15 — T04 — Implemented `ReminderTimes.kt` (`nextReminder`, `nextDayFirstReminder`, `isFirstOfDay`, `isLastOfDay` with midnight-crossing & DST support); `ReminderTimesTest` and `assembleDebug` pass.
