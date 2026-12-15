@@ -85,6 +85,14 @@ class Prefs(context: Context) {
         return prefs.getBoolean("$PREFIX_GOAL_HIT$date", false)
     }
 
+    fun isGoalCelebrated(date: LocalDate = LocalDate.now()): Boolean {
+        return prefs.getBoolean("$PREFIX_CELEBRATED$date", false)
+    }
+
+    fun markGoalCelebrated(date: LocalDate = LocalDate.now()) {
+        prefs.edit().putBoolean("$PREFIX_CELEBRATED$date", true).apply()
+    }
+
     fun loadGoalHitMap(): Map<LocalDate, Boolean> {
         val result = mutableMapOf<LocalDate, Boolean>()
         for ((key, value) in prefs.all) {
@@ -127,6 +135,7 @@ class Prefs(context: Context) {
             val date = when {
                 key.startsWith(PREFIX_COUNT) -> parseDateSuffix(key, PREFIX_COUNT)
                 key.startsWith(PREFIX_GOAL_HIT) -> parseDateSuffix(key, PREFIX_GOAL_HIT)
+                key.startsWith(PREFIX_CELEBRATED) -> parseDateSuffix(key, PREFIX_CELEBRATED)
                 else -> null
             }
             if (date != null && date.isBefore(cutoff)) {
@@ -159,6 +168,7 @@ class Prefs(context: Context) {
 
         private const val PREFIX_COUNT = "count_"
         private const val PREFIX_GOAL_HIT = "goal_hit_"
+        private const val PREFIX_CELEBRATED = "goal_celebrated_"
         private const val PREFIX_LAST_MSG = "last_msg_"
     }
 }

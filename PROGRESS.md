@@ -4,12 +4,14 @@ Agents: update this file as described in `AGENTS.md`. Only tick boxes, fill "In 
 
 ## In progress
 
+_(empty — no task started yet)_
+
 ```
-Task: T11
-Doing: Implement Confetti.kt (40-particle ~1.5s one-shot Canvas) and goal-reached celebration + love note card in HomeScreen.kt per SPEC 6.3 & 6.4.
-Files touched: app/src/main/java/app/sipcat/ui/home/Confetti.kt, app/src/main/java/app/sipcat/ui/home/HomeScreen.kt
-Remaining: Create Confetti.kt, wire first-time goal-reached celebration in HomeScreen, verify assembleDebug, commit.
-Last failing command / error (if any): none
+Task:
+Doing:
+Files touched:
+Remaining:
+Last failing command / error (if any):
 ```
 
 ## Tasks (do in order)
@@ -46,7 +48,7 @@ Each task is sized to fit in one agent session. Commit after every step. A task 
 - [x] **T10 — Home screen.** Cat with mood logic, `WaterGlass` canvas, drink button + undo, next-reminder and streak cards, tap-the-cat bubble, greeting, bottom navigation. Per SPEC 6.2.
   *Done when:* tapping "I drank water" updates count, glass fill, cat mood, message, and streak; values match prefs after restart.
 
-- [ ] **T11 — Goal celebration.** Confetti and goal-reached flow per SPEC 6.3 and 6.4.
+- [x] **T11 — Goal celebration.** Confetti and goal-reached flow per SPEC 6.3 and 6.4.
   *Done when:* reaching the goal triggers confetti once, cheer cat, message, and a love note (or regular message if all notes are placeholders).
 
 - [ ] **T12 — Week screen.** Per SPEC 6.8.
@@ -88,3 +90,4 @@ _(append one line per finished task or notable event: date — task — what hap
 - 2026-12-15 — T08 — Implemented 4-step `OnboardingScreen`, `CatImage`, `SipCatTimePickerDialog`, and `MainActivity` onboarding-to-home routing; `assembleDebug` passes.
 - 2026-12-15 — T09 — Implemented `PermissionsScreen` (Notifications, Exact alarms, Battery, Vivo keep-alive help, Test reminder) with `ON_RESUME` status refresh; `assembleDebug` passes.
 - 2026-12-15 — T10 — Implemented `WaterGlass` Canvas, `SipCatBottomBar`, `HomeScreen` (mood cat + tap bounce/bubble, drink + 5s undo, next-reminder/streak cards), and `MainActivity` tab scaffold; `assembleDebug` passes.
+- 2026-12-15 — T11 — Implemented `ConfettiBurst` (40 particles/hearts, 1.5s one-shot Canvas) and first-time daily goal-reached celebration + love note card in `HomeScreen` & `Prefs`; `assembleDebug` passes.

@@ -6,6 +6,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -83,6 +84,8 @@ fun HomeScreen(
     }
 
     var bubbleText by remember { mutableStateOf<String?>(null) }
+    var loveNoteCardText by remember { mutableStateOf<String?>(null) }
+    var showConfetti by remember { mutableStateOf(false) }
     val catScale = remember { Animatable(1f) }
 
     LaunchedEffect(justDrankUntil) {
@@ -131,14 +134,15 @@ fun HomeScreen(
         }
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 24.dp, vertical = 20.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(14.dp)
-    ) {
+    Box(modifier = Modifier.fillMaxSize()) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 24.dp, vertical = 20.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
         Text(
             text = greeting,
             style = MaterialTheme.typography.headlineSmall,
@@ -189,9 +193,19 @@ fun HomeScreen(
                 val newCount = prefs.incrementToday(settings.goal)
                 onCountChanged(newCount)
                 justDrankUntil = Instant.now().plusSeconds(2)
-                bubbleText = messageRepo.pick("drank", settings.name)
                 showUndo = true
                 undoToken++
+
+                val today = LocalDate.now()
+                if (newCount >= settings.goal && !prefs.isGoalCelebrated(today)) {
+                    prefs.markGoalCelebrated(today)
+                    showConfetti = true
+                    bubbleText = messageRepo.pick("goal_reached", settings.name)
+                    loveNoteCardText = messageRepo.pickLoveNoteOrNull(settings.name)
+                } else {
+                    bubbleText = messageRepo.pick("drank", settings.name)
+                }
+
                 if (settings.stopAtGoal && newCount >= settings.goal) {
                     Scheduler.scheduleNext(context)
                 }
@@ -206,6 +220,32 @@ fun HomeScreen(
                 .height(56.dp)
         ) {
             Text("I drank water 💧", style = MaterialTheme.typography.titleMedium)
+        }
+
+        AnimatedVisibility(visible = loveNoteCardText != null) {
+            Card(
+                shape = MaterialTheme.shapes.large,
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.tertiary.copy(alpha = 0.35f)
+                )
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Text(
+                        text = "💌 A little note for you",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onBackground
+                    )
+                    Text(
+                        text = loveNoteCardText.orEmpty(),
+                        style = MaterialTheme.typography.bodyLarge
+                    )
+                }
+            }
         }
 
         AnimatedVisibility(visible = showUndo) {
@@ -240,6 +280,10 @@ fun HomeScreen(
             )
         }
         Spacer(Modifier.height(4.dp))
+        }
+        if (showConfetti) {
+            ConfettiBurst(onFinished = { showConfetti = false })
+        }
     }
 }
 
