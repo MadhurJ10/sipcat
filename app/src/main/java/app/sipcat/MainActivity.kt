@@ -3,46 +3,87 @@ package app.sipcat
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.sipcat.data.Mood
 import app.sipcat.data.Prefs
 import app.sipcat.messages.MessageRepo
 import app.sipcat.reminders.Notifier
-import app.sipcat.ui.theme.Quicksand
+import app.sipcat.reminders.Scheduler
+import app.sipcat.ui.onboarding.OnboardingScreen
 import app.sipcat.ui.theme.SipCatTheme
+
+private enum class AppRoute {
+    ONBOARDING,
+    PERMISSIONS,
+    MAIN
+}
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        val prefs = Prefs(this)
         setContent {
             SipCatTheme {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    ThemeDebugPreview()
+                    val initialSettings = remember { prefs.loadSettings() }
+                    var route by remember {
+                        mutableStateOf(
+                            if (initialSettings.onboarded) AppRoute.MAIN else AppRoute.ONBOARDING
+                        )
+                    }
+
+                    when (route) {
+                        AppRoute.ONBOARDING -> {
+                            OnboardingScreen(
+                                initialSettings = initialSettings,
+                                onFinish = { finalSettings ->
+                                    prefs.saveSettings(finalSettings)
+                                    Scheduler.scheduleNext(this@MainActivity)
+                                    route = AppRoute.PERMISSIONS
+                                }
+                            )
+                        }
+                        AppRoute.PERMISSIONS -> {
+                            // Full PermissionsScreen coming in T09
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .padding(24.dp),
+                                verticalArrangement = Arrangement.Center,
+                                horizontalAlignment = Alignment.CenterHorizontally
+                            ) {
+                                Text("Permissions step (T09)", style = MaterialTheme.typography.headlineMedium)
+                                Button(
+                                    onClick = { route = AppRoute.MAIN },
+                                    modifier = Modifier.padding(top = 16.dp)
+                                ) {
+                                    Text("Continue to Home")
+                                }
+                            }
+                        }
+                        AppRoute.MAIN -> {
+                            PlaceholderHome(prefs)
+                        }
+                    }
                 }
             }
         }
@@ -50,78 +91,25 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-private fun ThemeDebugPreview() {
+private fun PlaceholderHome(prefs: Prefs) {
     val context = LocalContext.current
+    val settings = remember { prefs.loadSettings() }
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
             .padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(
-            text = "SipCat Theme Preview",
-            style = MaterialTheme.typography.headlineMedium
-        )
+        Text("Hi ${settings.name} 💗", style = MaterialTheme.typography.headlineMedium)
         Button(
             onClick = {
-                val prefs = Prefs(context)
-                val settings = prefs.loadSettings()
                 val msg = MessageRepo(context, prefs).pick("reminder", settings.name)
                 Notifier.showReminder(context, msg, Mood.HAPPY, settings)
-            }
+            },
+            modifier = Modifier.padding(top = 16.dp)
         ) {
             Text("Send test reminder")
-        }
-        Card(
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-            shape = MaterialTheme.shapes.large
-        ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Text("Quicksand 400 Normal", fontFamily = Quicksand, fontWeight = FontWeight.Normal)
-                Text("Quicksand 500 Medium", fontFamily = Quicksand, fontWeight = FontWeight.Medium)
-                Text("Quicksand 600 SemiBold", fontFamily = Quicksand, fontWeight = FontWeight.SemiBold)
-                Text("Quicksand 700 Bold", fontFamily = Quicksand, fontWeight = FontWeight.Bold)
-            }
-        }
-        val cats = listOf(
-            "Happy" to R.drawable.cat_happy,
-            "Sleepy" to R.drawable.cat_sleepy,
-            "Cheer" to R.drawable.cat_cheer,
-            "Thirsty" to R.drawable.cat_thirsty
-        )
-        cats.chunked(2).forEach { pair ->
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                pair.forEach { (label, resId) ->
-                    Card(
-                        modifier = Modifier.weight(1f),
-                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                        shape = MaterialTheme.shapes.large
-                    ) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(12.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally
-                        ) {
-                            Image(
-                                painter = painterResource(resId),
-                                contentDescription = label,
-                                modifier = Modifier.size(100.dp)
-                            )
-                            Text(label, style = MaterialTheme.typography.titleMedium)
-                        }
-                    }
-                }
-            }
         }
     }
 }

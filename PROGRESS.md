@@ -4,12 +4,14 @@ Agents: update this file as described in `AGENTS.md`. Only tick boxes, fill "In 
 
 ## In progress
 
+_(empty — no task started yet)_
+
 ```
-Task: T08
-Doing: Implement 4-step OnboardingScreen, CatImage component, TimePicker helper, and MainActivity routing between Onboarding, Permissions, and placeholder Home.
-Files touched: app/src/main/java/app/sipcat/ui/components/CatImage.kt, app/src/main/java/app/sipcat/ui/onboarding/OnboardingScreen.kt, app/src/main/java/app/sipcat/MainActivity.kt
-Remaining: Write CatImage, OnboardingScreen, wire MainActivity routing, verify assembleDebug, commit.
-Last failing command / error (if any): none
+Task:
+Doing:
+Files touched:
+Remaining:
+Last failing command / error (if any):
 ```
 
 ## Tasks (do in order)
@@ -37,7 +39,7 @@ Each task is sized to fit in one agent session. Commit after every step. A task 
 - [x] **T07 — Alarm engine.** `Scheduler`, `ReminderReceiver`, `DrankReceiver`, `SnoozeReceiver`, `BootReceiver`, manifest entries, per SPEC section 7.
   *Done when:* with a 1–2 minute test interval on an emulator, reminders keep arriving with the app closed; "Drank it" updates the stored count without opening the app; snooze re-fires later without breaking the main chain; reboot reschedules.
 
-- [ ] **T08 — Onboarding.** Four steps per SPEC 6.1, saving settings and scheduling on finish. Skipped on later launches.
+- [x] **T08 — Onboarding.** Four steps per SPEC 6.1, saving settings and scheduling on finish. Skipped on later launches.
   *Done when:* fresh install shows onboarding, relaunch goes straight to home (placeholder home is fine).
 
 - [ ] **T09 — Permissions & keep-alive screen.** Per SPEC 6.7 with live status checks in `onResume`.
@@ -85,3 +87,4 @@ _(append one line per finished task or notable event: date — task — what hap
 - 2026-12-15 — T05 — Implemented `MoodLogic.kt` and `MessageRepo.kt` (`MessagePicker` with non-repeating picks, `{name}` replacement, `REPLACE ME` filtering, every-7th love note); `MoodTest`, `MessageRepoTest`, and `assembleDebug` pass.
 - 2026-12-15 — T06 — Implemented `SipCatApp` (notification channel + 120-day pruning), `Notifier` (cat bitmap large icon, `ic_stat_drop`, Drank/Snooze actions), stub receivers, manifest permissions, and test notification button; `assembleDebug` passes.
 - 2026-12-15 — T07 — Implemented `Scheduler` (`setExactAndAllowWhileIdle` + fallback, main/snooze chains), `ReminderReceiver`, `DrankReceiver`, `SnoozeReceiver`, `BootReceiver`, and manifest entries; `assembleDebug` passes.
+- 2026-12-15 — T08 — Implemented 4-step `OnboardingScreen`, `CatImage`, `SipCatTimePickerDialog`, and `MainActivity` onboarding-to-home routing; `assembleDebug` passes.
