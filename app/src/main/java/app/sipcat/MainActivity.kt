@@ -3,22 +3,105 @@ package app.sipcat
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import app.sipcat.ui.theme.Quicksand
+import app.sipcat.ui.theme.SipCatTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            MaterialTheme {
-                Surface(modifier = Modifier.fillMaxSize()) {
-                    Box(contentAlignment = Alignment.Center) {
-                        Text(text = "Hello")
+            SipCatTheme {
+                Surface(
+                    modifier = Modifier.fillMaxSize(),
+                    color = MaterialTheme.colorScheme.background
+                ) {
+                    ThemeDebugPreview()
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ThemeDebugPreview() {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(24.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        Text(
+            text = "SipCat Theme Preview",
+            style = MaterialTheme.typography.headlineMedium
+        )
+        Card(
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+            shape = MaterialTheme.shapes.large
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text("Quicksand 400 Normal", fontFamily = Quicksand, fontWeight = FontWeight.Normal)
+                Text("Quicksand 500 Medium", fontFamily = Quicksand, fontWeight = FontWeight.Medium)
+                Text("Quicksand 600 SemiBold", fontFamily = Quicksand, fontWeight = FontWeight.SemiBold)
+                Text("Quicksand 700 Bold", fontFamily = Quicksand, fontWeight = FontWeight.Bold)
+            }
+        }
+        val cats = listOf(
+            "Happy" to R.drawable.cat_happy,
+            "Sleepy" to R.drawable.cat_sleepy,
+            "Cheer" to R.drawable.cat_cheer,
+            "Thirsty" to R.drawable.cat_thirsty
+        )
+        cats.chunked(2).forEach { pair ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                pair.forEach { (label, resId) ->
+                    Card(
+                        modifier = Modifier.weight(1f),
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                        shape = MaterialTheme.shapes.large
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(12.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Image(
+                                painter = painterResource(resId),
+                                contentDescription = label,
+                                modifier = Modifier.size(100.dp)
+                            )
+                            Text(label, style = MaterialTheme.typography.titleMedium)
+                        }
                     }
                 }
             }

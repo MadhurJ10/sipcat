@@ -4,12 +4,14 @@ Agents: update this file as described in `AGENTS.md`. Only tick boxes, fill "In 
 
 ## In progress
 
+_(empty — no task started yet)_
+
 ```
-Task: T02
-Doing: Copy assets per SPEC 5, create adaptive launcher icons, Color.kt, Type.kt, Theme.kt, and temporary debug screen showing all four cats and Quicksand weights.
-Files touched: LICENSES/quicksand_OFL.txt, app/src/main/res/drawable/*, app/src/main/res/font/quicksand_variable.ttf, app/src/main/assets/*, app/src/main/res/mipmap-anydpi-v26/*, app/src/main/AndroidManifest.xml, app/src/main/java/app/sipcat/ui/theme/*, app/src/main/java/app/sipcat/MainActivity.kt
-Remaining: Copy assets, write theme files, update MainActivity, verify assembleDebug, commit.
-Last failing command / error (if any): none
+Task:
+Doing:
+Files touched:
+Remaining:
+Last failing command / error (if any):
 ```
 
 ## Tasks (do in order)
@@ -19,7 +21,7 @@ Each task is sized to fit in one agent session. Commit after every step. A task 
 - [x] **T01 — Project scaffold.** `git init`, `.gitignore` (Android/Gradle/IDE), Gradle Kotlin DSL project with version catalog, app module `app.sipcat`, empty Compose `MainActivity` showing "Hello". Manifest with NO internet permission. Copy `SPEC.md`, `AGENTS.md`, `PROGRESS.md` into the repo root if not there.
   *Done when:* debug APK builds and the app launches showing the text. First commit made.
 
-- [ ] **T02 — Assets + theme.** Copy assets exactly as in SPEC section 5. Create `Color.kt`, `Type.kt` (Quicksand weights 400/500/600/700), `Theme.kt` (light + dark per SPEC section 4). Adaptive launcher icon (`mipmap-anydpi-v26`). A temporary debug screen shows all four cats and a sample text in each font weight.
+- [x] **T02 — Assets + theme.** Copy assets exactly as in SPEC section 5. Create `Color.kt`, `Type.kt` (Quicksand weights 400/500/600/700), `Theme.kt` (light + dark per SPEC section 4). Adaptive launcher icon (`mipmap-anydpi-v26`). A temporary debug screen shows all four cats and a sample text in each font weight.
   *Done when:* the four cats render correctly and text uses Quicksand in light and dark mode.
 
 - [ ] **T03 — Storage layer.** `Models.kt`, `Prefs.kt` per SPEC section 8 (settings, daily counts, goal-hit flags, pruning), `Streaks.kt` (current + best streak, last-7-days data).
@@ -79,3 +81,4 @@ _(append: date — problem — exact error — what was tried)_
 
 _(append one line per finished task or notable event: date — task — what happened)_
 - 2026-12-15 — T01 — Created Gradle 8.11.1 / AGP 8.7.3 / Kotlin 2.0.21 / Compose BOM 2024.12.01 scaffold (`app.sipcat`, `compileSdk 35`, `minSdk 26`), low-RAM `gradle.properties`, minimal `MainActivity`, and verified `assembleDebug` passes.
+- 2026-12-15 — T02 — Copied drawables/font/JSON assets/license, added adaptive launcher icons, implemented `Color.kt`, `Type.kt` (Quicksand 400-700), `Theme.kt`, and temporary cat/font preview in `MainActivity`; `assembleDebug` passes.
